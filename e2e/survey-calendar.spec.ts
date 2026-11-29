@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 for (const width of [1280, 390, 320]) {
   test(`historical survey and strict planning boundary remain honest at ${width}px`, async ({ page }) => {
@@ -34,3 +35,18 @@ for (const width of [1280, 390, 320]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   });
 }
+
+test('CSV export labels Mosca arithmetic as a planning boundary, not observed exposure', async ({ page }) => {
+  await page.goto('.');
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#e2-csv').click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const csv = await readFile(path!, 'utf8');
+
+  expect(csv).toContain('Crosses planning boundary (X+Y > Z)');
+  expect(csv).toContain('% crosses planning boundary');
+  expect(csv).toContain('Planning-boundary data');
+  expect(csv).not.toContain('Exposed (X+Y > Z)');
+});

@@ -950,7 +950,7 @@ function initExhibit2(): void {
       'Data Lifetime X (yrs)',
       'Migration Time Y (yrs)',
       'X + Y',
-      'Exposed (X+Y > Z)',
+      'Crosses planning boundary (X+Y > Z)',
       'Margin Years',
       'Risk Level',
       'Action',
@@ -983,9 +983,9 @@ function initExhibit2(): void {
       '',
       '',
       '',
-      `${analysis.aggregateRisk.percentExposed.toFixed(1)}% exposed`,
+      `${analysis.aggregateRisk.percentExposed.toFixed(1)}% crosses planning boundary`,
       analysis.aggregateRisk.immediateActionRequired ? 'ACTION REQUIRED' : 'OK',
-      `Total ${analysis.aggregateRisk.totalDataTB.toFixed(1)} TB · Exposed ${analysis.aggregateRisk.exposedDataTB.toFixed(1)} TB`,
+      `Total ${analysis.aggregateRisk.totalDataTB.toFixed(1)} TB · Planning-boundary data ${analysis.aggregateRisk.exposedDataTB.toFixed(1)} TB`,
     ];
 
     const csv = [header, ...rows, totals]
