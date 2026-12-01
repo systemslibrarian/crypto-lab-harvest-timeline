@@ -278,7 +278,8 @@ export const ALGORITHM_SECURITY: AlgorithmQuantumSecurity[] = [
     broken: false,
     longTermSafe: true,
     notes:
-      'NIST FIPS 203 (2024); lattice-based KEM, no known quantum attack.' +
+      'NIST FIPS 203 (2024); lattice-based KEM, no known practical quantum attack.' +
+      ' A November 2026 quantum algorithm for Module-LWE is asymptotic only, far slower than known attacks at these parameters.' +
       ' Security category 3 — pegged to key search on AES-192, not a flat 128 bits.',
   },
   {

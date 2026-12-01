@@ -1728,9 +1728,9 @@ function initExhibit5(): void {
       </div>
       <div class="result-verdict ${safe.riskLevel}">
         <div class="verdict-level" style="font-size:0.95rem">${riskIcon(safe.riskLevel)} If using ML-KEM-768</div>
-        <div class="verdict-detail">No known quantum attack.<br>
-        <strong>Risk: NONE.</strong><br>
-        Quantum-safe from deployment. No migration needed.</div>
+        <div class="verdict-detail">No known practical quantum attack.<br>
+        <strong>Harvest-now risk: NONE under this model.</strong><br>
+        Quantum-safe from deployment, but not a reason to stop maintaining it. Deploy it as a hybrid with X25519 and keep the system crypto-agile, so the KEM can be swapped if lattice cryptanalysis advances.</div>
       </div>
     </div>`;
 }
@@ -2143,7 +2143,7 @@ function buildApp(): void {
           <li>The Mosca Inequality is a <em>planning</em> framework, not a compliance tool — satisfying it does not guarantee security.</li>
           <li>The HNDL calculators exclude signature-only and hash choices. A signing-key break creates future forgery and verification risk, not retrospective plaintext recovery. <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547, final report (27 October 2026)</a>, distinguishes these migration use cases.</li>
           <li>The 2024 survey covered five horizons. The chart omits five years. At 10, 15 and 20 years some scenarios use reported averages. At 30 years every curve uses the lab’s 20-year value plus five percentage points, capped at 99%.</li>
-          <li>Quantum-safe algorithms are pinned to 0% exposure regardless of Mosca math.</li>
+          <li>Quantum-safe algorithms are pinned to 0% exposure regardless of Mosca math. That pin models the CRQC threat this page is about. It is not a claim that the underlying math can never weaken. In November 2026 <a href="https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener"><em>Galactic quasi-polynomial quantum algorithms for integral and module lattices</em> (Anthropic)</a> gave quantum algorithms for Module-LWE that are asymptotically fast as the ring degree grows. The paper states they are not practical for the parameter sets of ML-KEM and ML-DSA, so the pin stands. It is the reason the recommendations here are hybrid and crypto-agile.</li>
           <li>The abstract Grover query bound is 2^64 for AES-128, but this is not a practical AES break. <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs" target="_blank" rel="noopener">NIST's PQC FAQ (AES question added 18 November 2018)</a> says current AES-128/192/256 can continue and practical Grover advantage may be little or none. The AES-128 chart's 0.5 multiplier is an illustrative model choice, not a quantitative forecast or migration directive.</li>
           <li>Planner as-of year is fixed at <strong>${CURRENT_YEAR}</strong>. Historical survey horizons remain anchored to <strong>${SURVEY_YEAR}</strong> (2034/2039/2044/2054 on the chart); illustrative arrival offsets are separate model assumptions. Neither date silently follows the system clock.</li>
         </ul>

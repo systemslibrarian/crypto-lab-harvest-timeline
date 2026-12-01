@@ -142,3 +142,27 @@ test('the messaging recommendation names protocols Signal has published, with th
     await expect(exhibit.locator(`a[href="${href}"]`), `${href} must be cited`).not.toHaveCount(0);
   }
 });
+
+/**
+ * Exhibit 5 used to say ML-KEM-768 has "No known quantum attack" and needs
+ * "No migration needed". Anthropic's November 2026 paper "Galactic
+ * quasi-polynomial quantum algorithms for integral and module lattices"
+ * (anthropics/formal-math, lattices/papers/01-quasi-polynomial-quantum-
+ * algorithms.pdf) gives asymptotic quantum algorithms for Module-LWE. Its
+ * abstract says they "are not practical for the parameter sets of ML-KEM and
+ * ML-DSA". So the claim is "no known practical quantum attack", and the
+ * advice is hybrid and crypto-agile, not "never revisit".
+ */
+test('the ML-KEM verdict says "practical" and does not promise no migration', async ({ page }) => {
+  await page.goto('.');
+  const check = page.locator('#e5-mosca-check');
+  await expect(check).toContainText('No known practical quantum attack');
+  await expect(check).toContainText('crypto-agile');
+  await expect(check).not.toContainText('No migration needed');
+
+  const methodology = page.locator('.sources-panel');
+  await expect(
+    methodology.locator('a[href*="github.com/anthropics/formal-math/blob/"][href$="01-quasi-polynomial-quantum-algorithms.pdf"]'),
+  ).toHaveCount(1);
+  await expect(methodology).toContainText('not practical for the parameter sets of ML-KEM and ML-DSA');
+});
