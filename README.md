@@ -174,6 +174,10 @@ CI runs `npm test` and `npm run build` on every push and PR to `main`. The
 
 [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) was published as a final report on 27 October 2026. The risk-boundary and methodology notes now cite the final report, §§3–3.1.3. Confidentiality and signature migration remain separate; no risk-calculator formulas changed.
 
+## Official guidance — 3 December 2026
+
+**Official guidance · announced revision, not yet published.** In a [NIST statement of 3 December 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), NIST says organizations should “aggressively accelerate” their planned transition to post-quantum cryptography, prioritizing high-risk and critical applications and systems, and that it will soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its post-quantum standards. The statement sets no dates and does not mention IR 8547, so the IR 8547 dates and every calculation in this lab are unchanged, and no new deadline is assumed. Separately, an [NSA release of 2 December 2026](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) advises an immediate transition to post-quantum cryptography for National Security Systems, where CNSA 2.0 is the applicable suite; that advice covers National Security Systems, not the general planning these calculators model.
+
 ## Citation review — 15 November 2026
 
 Four standards citations named the wrong document.

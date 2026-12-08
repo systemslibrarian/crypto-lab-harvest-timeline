@@ -1,0 +1,8 @@
+{
+  "capturedFrom": "main @ b8a0db3 (pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked",
+  "capturedAt": "2026-12-08",
+  "sha256": "ac438f580cdb18653719a593a615ef13d29d6566e50ec5497ed525cf79818644",
+  "length": 17372,
+  "textContentSha256": "2c6b45290a48a5dec251a9d592071f2fc2cf9e3d2dca598aa571d27b916e7ec9",
+  "textContentLength": 27154
+}

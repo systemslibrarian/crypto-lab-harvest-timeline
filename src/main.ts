@@ -1562,6 +1562,15 @@ function initExhibit4(): void {
         The per-organization migration durations are illustrative planning estimates, not NIST figures.
         For the standards deadlines see <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547, final report (27 October 2026), §4</a>:
         quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035.</em>
+        <p id="guidance-dec-2026"><strong>Official guidance — 3 December 2026 (official guidance · announced revision, not yet published).</strong>
+        In a <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST statement of 3 December 2026</a>, NIST says organizations should
+        “aggressively accelerate” their planned transition to post-quantum cryptography, prioritizing high-risk and critical applications and systems,
+        and that it will soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its
+        post-quantum standards. The statement sets no dates and does not mention IR 8547, so the IR 8547 dates above and every calculation on this
+        page are unchanged, and no new deadline is assumed. Separately, an
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA release of 2 December 2026</a> advises an immediate transition to post-quantum
+        cryptography for National Security Systems, where CNSA 2.0 is the applicable suite; that advice covers National Security Systems, not
+        the general planning these calculators model.</p>
       </div>`;
 
     contentEl.querySelectorAll<HTMLTableCellElement>('th[data-sort]').forEach((th) => {
