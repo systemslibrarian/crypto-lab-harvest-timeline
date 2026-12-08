@@ -1568,9 +1568,8 @@ function initExhibit4(): void {
         and that it will soon release a revised, more aggressive deprecation timeline. NIST also says it remains confident in the security of its
         post-quantum standards. The statement sets no dates and does not mention IR 8547, so the IR 8547 dates above and every calculation on this
         page are unchanged, and no new deadline is assumed. Separately, an
-        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA release of 2 December 2026</a> advises an immediate transition to post-quantum
-        cryptography for National Security Systems, where CNSA 2.0 is the applicable suite; that advice covers National Security Systems, not
-        the general planning these calculators model.</p>
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener">NSA release of 2 December 2026</a> and its advisory <em>Immediate Actions to Push Toward Post-Quantum</em> (CSA PP-26-4956) list interim steps, such as a cryptographic inventory and TLS and signing updates, to take as part of an organization’s planned, coordinated post-quantum transition; the advisory names CNSA 2.0 as the post-quantum guidance specific to National Security Systems and sets no new deadline.
+        That NSS-specific guidance is not applied to the general planning these calculators model.</p>
       </div>`;
 
     contentEl.querySelectorAll<HTMLTableCellElement>('th[data-sort]').forEach((th) => {

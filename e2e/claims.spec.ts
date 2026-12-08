@@ -231,6 +231,11 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
       expect(t).toContain(s);
     }
     expect(t).not.toMatch(/amend(s|ed|ing)? IR 8547/i);
+    // NSA wording follows the advisory (CSA PP-26-4956), not the release headline.
+    for (const s of ['Immediate Actions to Push Toward Post-Quantum', 'CSA PP-26-4956', 'planned, coordinated post-quantum transition', 'CNSA 2.0 as the post-quantum guidance specific to National Security Systems', 'sets no new deadline']) {
+      expect(t).toContain(s);
+    }
+    expect(t).not.toMatch(/advises an immediate|immediate (CNSA 2\.0 )?transition|National Security Systems only/i);
   });
 
   test('(d) no break/insecure wording next to a standardized primitive', async ({ page }) => {
@@ -266,5 +271,10 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     expect(section).toContain('Official guidance · announced revision, not yet published');
     expect(section).toContain('does not mention IR 8547');
     expect(extraDates(section.replace('## Official guidance — 3 December 2026', ''))).toEqual([]);
+    // NSA wording follows the advisory (CSA PP-26-4956), not the release headline.
+    for (const s of ['*Immediate Actions to Push Toward Post-Quantum*', 'CSA PP-26-4956', 'planned, coordinated post-quantum transition', 'CNSA 2.0 as the post-quantum guidance specific to National Security Systems', 'sets no new deadline']) {
+      expect(section).toContain(s);
+    }
+    expect(section).not.toMatch(/advises an immediate|immediate (CNSA 2\.0 )?transition|National Security Systems only/i);
   });
 });
