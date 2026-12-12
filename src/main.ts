@@ -1,4 +1,5 @@
 import './style.css';
+import { curveStatusMarkup, initCurveStatus } from './curve-status.ts';
 import { esc } from './escape.ts';
 import {
   CURRENT_YEAR,
@@ -220,9 +221,9 @@ function renderHarvestTimeline(): string {
 <section class="harvest-explainer" id="harvest-explainer" aria-labelledby="harvest-explainer-h">
   <h2 id="harvest-explainer-h">How "harvest now, decrypt later" actually works</h2>
   <p class="harvest-lede">
-    You don't need a quantum computer <em>today</em> to steal data protected today. An adversary
-    records your encrypted traffic now and simply waits. That is why the clock below matters — and
-    why ${gloss('crqc')} arrival (Z) is only half the story.
+    An adversary can copy encrypted traffic <em>today</em> and keep it for later.
+    This illustration assumes the chosen protection prevents decryption at collection time.
+    It explores a future ${gloss('crqc')} scenario; it does not assess current weaknesses in every algorithm.
   </p>
   <ol class="harvest-steps" role="list">
     <li class="harvest-step step-harvest" role="listitem">
@@ -231,7 +232,7 @@ function renderHarvestTimeline(): string {
       <h3 class="harvest-step-title">1 · Harvest</h3>
       <p class="harvest-step-body">
         An adversary copies your <strong>ciphertext</strong> off the wire or a breached backup.
-        It's unreadable now — that's fine. They keep the bytes. Your data must stay secret for
+        This scenario assumes they cannot read it yet. They keep the bytes. Your data must stay secret for
         <span class="hl-x">X years</span>.
       </p>
     </li>
@@ -548,7 +549,8 @@ function initExhibit1(): void {
         </div>
       </div>
       <div class="recommendation">
-        <strong>Recommendation:</strong> ${esc(result.recommendation)}
+        <strong>Model recommendation:</strong> ${esc(result.recommendation)}
+        <p class="model-guidance">This result describes the selected timing scenario. A low or zero modeled exposure does not establish current algorithm security or postpone <a href="#guidance-dec-2026">applicable official migration guidance</a>.</p>
       </div>`;
 
     syncURL();
@@ -852,14 +854,14 @@ function initExhibit2(): void {
       riskScore >= 81 ? 'CRITICAL' :
       riskScore >= 61 ? 'HIGH'     :
       riskScore >= 41 ? 'MEDIUM'   :
-      riskScore >= 21 ? 'LOW'      : 'SAFE';
+      riskScore >= 21 ? 'LOW'      : 'BELOW MODEL THRESHOLD';
 
     const contentEl = document.getElementById('e2-content') as HTMLElement;
     contentEl.innerHTML = `
       <p style="margin-bottom:1rem;font-size:0.85rem;color:var(--color-text-muted)">${esc(profile.description)} — Migration horizon: ~${profile.typicalMigrationYears} years. Asset volumes, lifetimes, migration times and risk-score cutoffs are illustrative planning assumptions.</p>
 
       <div class="aggregate-panel">
-        <div class="agg-stat risk-score-stat" title="TB-weighted Mosca risk score (0 = safe, 100 = critical)">
+        <div class="agg-stat risk-score-stat" title="TB-weighted Mosca risk score under the selected scenario (0 = minimum, 100 = maximum)">
           <div class="stat-value" style="color:${riskScoreColor(riskScore)}">${riskScore}<span class="stat-unit">/100</span></div>
           <div class="stat-label">Risk Score · ${scoreLabel}</div>
         </div>
@@ -905,8 +907,9 @@ function initExhibit2(): void {
       </div><!-- /.two-col-grid -->
 
       <div class="top-recommendation">
-        <strong style="font-family:var(--font-mono);font-size:0.75rem;color:var(--color-crqc)">TOP RECOMMENDATION</strong><br>
+        <strong style="font-family:var(--font-mono);font-size:0.75rem;color:var(--color-crqc)">TOP MODEL RECOMMENDATION</strong><br>
         ${esc(topRecommendation)}
+        <p class="model-guidance">Any suggested wait or roadmap is conditional on this timing model. It does not override <a href="#guidance-dec-2026">current official guidance to accelerate migration</a> or assess present-day cryptographic weaknesses.</p>
       </div>`;
 
     // Wire sortable headers (re-attached after innerHTML re-renders the table)
@@ -1673,7 +1676,7 @@ function renderExhibit5(): string {
             <span class="algo-recommended">X25519 + ML-KEM-768 hybrid</span><br>
             <span class="algo-recommended">AES-256-GCM</span>
           </td>
-          <td>Use hybrid key agreement: classical X25519 for today's security + ML-KEM-768 for quantum safety. <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547 §3.2.1</a> allows this composite mode — an SP 800-56C key derivation over a classical shared secret concatenated with the FIPS 203 one. Signal's own deployment pairs PQXDH for session setup — X25519 with CRYSTALS-Kyber, per its <a href="https://signal.org/blog/pqxdh/" target="_blank" rel="noopener">19 September 2023 announcement</a> — with the Triple Ratchet, which runs the Sparse Post Quantum Ratchet (SPQR, ML-KEM-768) alongside the Double Ratchet (<a href="https://signal.org/blog/spqr/" target="_blank" rel="noopener">2 October 2025</a>).</td>
+          <td>Use an analyzed hybrid whose protection depends on its component, combiner and protocol assumptions. A classical fallback depends on the classical component still holding. <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Chrome recommends X25519MLKEM768</a>; that recommendation is not a finding about a particular curve. <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547 §3.2.1</a> allows this composite mode — an SP 800-56C key derivation over a classical shared secret concatenated with the FIPS 203 one. Signal's own deployment pairs PQXDH for session setup — X25519 with CRYSTALS-Kyber, per its <a href="https://signal.org/blog/pqxdh/" target="_blank" rel="noopener">19 September 2023 announcement</a> — with the Triple Ratchet, which runs the Sparse Post Quantum Ratchet (SPQR, ML-KEM-768) alongside the Double Ratchet (<a href="https://signal.org/blog/spqr/" target="_blank" rel="noopener">2 October 2025</a>).</td>
         </tr>
         <tr>
           <td>Media attachments<br><small style="color:var(--color-text-muted)">(voice prayers, photos)</small></td>
@@ -2084,13 +2087,20 @@ function buildApp(): void {
     <div class="cl-hero-main">
       <h1 class="cl-hero-title">HNDL Timeline</h1>
       <p class="cl-hero-sub">Mosca Inequality · X + Y &gt; Z · Harvest-Now-Decrypt-Later</p>
-      <p class="cl-hero-desc">Enter a data asset's shelf life and your PQC migration time, pick an algorithm and a CRQC arrival scenario, and watch the Mosca Inequality resolve to a per-asset harvest-now-decrypt-later risk verdict.</p>
+      <p class="cl-hero-desc">Explore a data asset's shelf life, PQC migration time and an assumed CRQC arrival. The Mosca Inequality produces a timing-model result for the selected scenario, not an assessment of current algorithm security.</p>
     </div>
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
-      <p class="cl-hero-why-text">An adversary can record your encrypted traffic today and potentially decrypt it years later if a suitable quantum computer is built. If shelf life plus migration time outruns that clock, data you send now is already at risk.</p>
+      <p class="cl-hero-why-text">An adversary can record encrypted traffic now for a possible future quantum attack. Governments and browsers are also accelerating migration today. Use the timing model alongside current policy and advisories; its assumed dates do not set an official deadline.</p>
     </aside>
   </header>
+
+  ${curveStatusMarkup}
+
+  <section class="model-scope" aria-labelledby="model-scope-title">
+    <h2 id="model-scope-title" tabindex="-1">What this timing model can tell you</h2>
+    <p>The calculators explore the harvest-now-decrypt-later scenario you choose. They do not test for current cryptographic weaknesses. Their dates, risk scores and recommendations are model outputs. A low or zero modeled exposure does not postpone applicable migration guidance. The dated notice above and <a href="#guidance-dec-2026">official guidance below</a> are separate from the unchanged timeline assumptions.</p>
+  </section>
 
   <div class="mosca-banner">
     <h2>The Mosca Inequality — Is Your Data Already at Risk?</h2>
@@ -2166,6 +2176,10 @@ function buildApp(): void {
   ${renderExhibit4()}
   ${renderExhibit5()}
   ${renderExhibit6()}
+  <section id="further-reading" class="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
+  </section>
 </main>
 
 <footer class="app-footer">
@@ -2191,6 +2205,7 @@ function buildApp(): void {
   </p>
 </footer>`;
 
+  initCurveStatus();
   initGlosses();
   document.getElementById('print-btn')?.addEventListener('click', () => window.print());
   initExhibitNav();

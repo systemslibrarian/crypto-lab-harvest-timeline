@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "main @ b8a0db3 (pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked",
-  "capturedAt": "2026-12-08",
-  "sha256": "ac438f580cdb18653719a593a615ef13d29d6566e50ec5497ed525cf79818644",
-  "length": 17372,
-  "textContentSha256": "2c6b45290a48a5dec251a9d592071f2fc2cf9e3d2dca598aa571d27b916e7ec9",
-  "textContentLength": 27154
+  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged.",
+  "capturedAt": "2026-12-12",
+  "sha256": "7d6fd56f040fe76c6257519f875235b870869084f801485c33a23c73c0271c3f",
+  "length": 20730,
+  "textContentSha256": "f2f397065fd2b6f5e1001fae1c2249f668af440dbb6285dff8b48df5ad0b5f70",
+  "textContentLength": 30512
 }

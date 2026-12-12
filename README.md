@@ -7,7 +7,7 @@ Exhibit 5 follows an email through two relays. It distinguishes each hop’s neg
 
 ## What It Is
 
-This tool operationalizes the Harvest-Now-Decrypt-Later threat into concrete, quantified risk for specific data types, algorithms, and organizations. It is built around the **Mosca Inequality**:
+This tool explores Harvest-Now-Decrypt-Later timing under selected assumptions for data types, algorithms, and organizations. Its risk scores and migration suggestions are model outputs, not assessments of current algorithm security. A low or zero modeled exposure does not postpone applicable official migration guidance. It is built around the **Mosca Inequality**:
 
 The HNDL calculators and exposure chart accept **confidentiality paths** only: a vulnerable public-key encryption/key-establishment step can expose recorded ciphertext after a future quantum attack. ECDSA, Ed25519, ML-DSA, and hash functions are excluded from those decryption estimates. Classical signature keys do need a post-quantum migration for future authenticity and forgery resistance, especially for long-lived firmware, trust anchors, and signing infrastructure; breaking such a signing key alone does not reveal old encrypted plaintext. This separation follows [NIST IR 8547, final report, §§3–3.1.3 (27 October 2026)](https://csrc.nist.gov/pubs/ir/8547/final), alongside final [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) for ML-KEM key establishment and [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) for ML-DSA signatures (both 13 August 2024).
 
@@ -37,9 +37,36 @@ The 2024 survey asked about 5, 10, 15, 20 and 30 years. The chart omits the five
 
 The [2025 expert survey](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/), published 9 March 2026, surveyed 26 experts and reports newer estimates: 28–49% at ten years and 51–70% at fifteen years. Those estimates are not silently substituted into the historical curves; the executive-perspectives companion is a separate report.
 
-The simulator covers **20+ cryptographic algorithms** across **4 CRQC scenarios** (aggressive, median, pessimistic, ultra-pessimistic) and analyzes **5 realistic organizational profiles**.
+The simulator compares supported confidentiality mechanisms across illustrative CRQC scenarios and organizational profiles.
+
+The harvest illustration assumes that the selected protection prevents decryption at collection time. It does not assert that every curve is currently protected against classical attacks. The hybrid recommendation is conditional on component, combiner and protocol assumptions; a classical fallback requires that component to hold.
 
 It also teaches the *mechanism* behind the accounting, not just the arithmetic: a **"How the harvest works" mini-timeline** shows ciphertext being copied today, stored for years, and potentially decrypted after a CRQC breaks the recorded classical key establishment; the terms **CRQC**, **Shor's algorithm**, and **Grover's algorithm** carry inline hover/focus glosses; the exposure chart distinguishes surveyed 2024 anchor horizons from smoothed interpolation. Selecting AES-128 overlays an **unscaled reference curve** to make the chart's arbitrary 0.5 teaching multiplier visible, with an explicit warning that it is not a Grover-derived decryption probability.
+
+## Curve status · Dec 2026
+
+Reviewed **12 December 2026**. These entries record policy and advisory status. They do not disclose an attack.
+
+### OFFICIAL ACTION
+
+- **NSA · 2 December:** National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than **P-384 and P-521** for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. **RSA-3072 or P-384** are named as interim classical roots. [NSA press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) · [advisory, §§1–3](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
+- **Chrome · 3 December, clarified 11 December:** From **15 March 2027**, Chrome intends to reject chains to a **Chrome Root Store** root if **any CA key**, including an intermediate, uses **ECDSA P-256 (secp256r1)**. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. **Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.** Chrome recommends hybrid **X25519MLKEM768** and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) · [Root Program scope](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o)
+- **Ethereum Foundation · 6 December:** “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. [EF warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning)
+
+### REPORTED
+
+The **New York Times** reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. [Original report](https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html) · [NYT reporting republished by the Inquirer, 8 December](https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html)
+
+### NOT NAMED
+
+**Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement](https://www.anthropic.com/news/joint-statement-cryptography)
+
+The page presents this notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reload shows it again. Further reading retains the shared source link. The numerical model, historical survey assumptions, generated recommendations and cryptographic demonstration are unchanged. The earlier NIST/NSA guidance note remains separate.
+
+## Further reading
+
+- [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared notice and source verification, using OFFICIAL ACTION / REPORTED / NOT NAMED.
+- [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — current hybrid recommendation and CA-key policy.
 
 ## When to Use It
 

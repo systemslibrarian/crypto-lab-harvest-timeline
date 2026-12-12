@@ -1067,3 +1067,23 @@ input[type='checkbox'] {
   .result-verdict.low,
   .result-verdict.none { background-color: #dffae8 !important; }
 }
+
+/* Dated notice and model scope are independent of the risk calculations. */
+.curve-status, .model-scope, .further-reading {
+  margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--color-border);
+  border-radius: var(--radius); background: var(--color-surface); overflow-wrap: anywhere;
+}
+.curve-status[hidden] { display: none !important; }
+.curve-status h2, .model-scope h2, .further-reading h2 { font-size: 1.3rem; line-height: 1.3; margin-bottom: .8rem; }
+.curve-status h3 { font-size: .95rem; margin: 1.2rem 0 .5rem; }
+.curve-status p, .curve-status li { margin-bottom: .8rem; }
+.curve-status ul { padding-left: 1.25rem; }
+.curve-status a, .model-scope a, .further-reading a, .model-guidance a { color: var(--color-today); text-decoration: underline; }
+.curve-status__dismiss {
+  margin-top: .5rem; padding: .6rem .9rem; min-height: 44px; max-width: 100%;
+  border: 1px solid var(--color-control-border); border-radius: var(--radius-sm);
+  background: var(--color-surface-2); color: var(--color-text); font: inherit; cursor: pointer;
+}
+.curve-status__dismiss:focus-visible, #model-scope-title:focus-visible { outline: 2px solid var(--color-today); outline-offset: 3px; }
+#model-scope-title { scroll-margin-top: 8rem; }
+.model-guidance { margin-top: .75rem; font-size: .875rem; color: var(--color-text); }
