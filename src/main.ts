@@ -161,9 +161,9 @@ const GLOSSES: Record<string, Gloss> = {
     term: 'CRQC',
     full: 'Cryptographically-Relevant Quantum Computer',
     body:
-      'A quantum computer large and error-corrected enough to actually break real-world ' +
-      'cryptography (e.g. factor an RSA-2048 key). None exists yet; Z is the estimated ' +
-      'years until one does.',
+      'Quantum computers already exist. A CRQC would be large and reliable enough to break ' +
+      'deployed public-key systems such as RSA. No one has publicly demonstrated that capability. ' +
+      'Z is an assumption about how many years away it might be.',
   },
   shor: {
     term: "Shor's algorithm",
