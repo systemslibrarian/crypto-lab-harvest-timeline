@@ -257,8 +257,12 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
     const sha = (s: string) => guidanceHash('sha256').update(guidanceNorm(s)).digest('hex');
-    expect(sha(visible)).toBe(baseline.sha256);
-    expect(sha(all)).toBe(baseline.textContentSha256);
+    // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+    expect(all).toContain("Quantum computers already exist. A CRQC would be large and reliable enough to break deployed public-key systems such as RSA. No one has publicly demonstrated that capability. Z is an assumption about how many years away it might be.");
+    const priorCopy = (text: string) => text
+      .split("Quantum computers already exist. A CRQC would be large and reliable enough to break deployed public-key systems such as RSA. No one has publicly demonstrated that capability. Z is an assumption about how many years away it might be.").join("A quantum computer large and error-corrected enough to actually break real-world cryptography (e.g. factor an RSA-2048 key). None exists yet; Z is the estimated years until one does.");
+    expect(sha(priorCopy(visible))).toBe(baseline.sha256);
+    expect(sha(priorCopy(all))).toBe(baseline.textContentSha256);
   });
 
   test('(f) README carries the same citations, label and caveats', () => {
