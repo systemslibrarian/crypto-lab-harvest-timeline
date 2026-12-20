@@ -25,6 +25,8 @@ X + Y > Z  →  YOUR DATA IS ALREADY AT RISK
 
 *Citation: Michele Mosca, "Cybersecurity in an era with quantum computers: will we be ready?" IEEE Security & Privacy, 2018.*
 
+The model calls the arrival of a cryptographically relevant quantum computer (CRQC) **Q-Day**. Fault tolerance controls errors. A CRQC also has the scale and speed to compromise a deployed public-key system in practice. A hardware release date alone cannot tell us Z.
+
 CRQC arrival probabilities use the **GRI/evolutionQ Quantum Threat Timeline Report 2024** (Mosca & Piani, December 2024) — an intentionally **historical 2024** teaching scenario, not the latest survey. The survey asks each expert for a likelihood band, then averages those bands two ways: an "optimistic" reading takes the upper edge of each band, a "pessimistic" reading the lower edge. The figures below are those **averaged probabilities that a CRQC exists by each horizon** — they are not the share of experts holding a view:
 
 | Horizon | 10-year | 15-year | 20-year |
