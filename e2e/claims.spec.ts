@@ -254,6 +254,26 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     await page.goto('.');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(800);
+    const references = JSON.parse(readGuidanceFile(guidanceJoin(GUIDANCE_DIR, '..', 'src', 'reading.json'), 'utf8')) as {
+      label: string; citation: string; doi: string; note: string;
+    }[];
+    const reading = page.locator('#further-reading');
+    await expect(reading).toBeVisible();
+    expect(await reading.evaluate(el => el.closest('main, details, [hidden]'))).toBeNull();
+    await expect(reading.locator('li')).toHaveCount(references.length);
+    for (const [i, reference] of references.entries()) {
+      const item = reading.locator('li').nth(i);
+      await expect(item.locator('a')).toHaveAttribute('href', `https://doi.org/${reference.doi}`);
+      await expect(item.locator('a')).toHaveText(`doi:${reference.doi}`);
+      expect((await item.innerText()).replace(/\s+/g, ' ').trim()).toBe(
+        `${reference.label}. ${reference.citation} doi:${reference.doi}. ${reference.note}`.replace(/\s+/g, ' ').trim(),
+      );
+    }
+    const policyHeading = page.locator('#curve-status-sources-title');
+    await expect(policyHeading).toHaveText('Curve status sources');
+    // Check the added copy and renamed heading, then compare the original copy.
+    await reading.evaluate(el => el.remove());
+    await policyHeading.evaluate(el => { el.textContent = 'Further reading'; });
     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
     const sha = (s: string) => guidanceHash('sha256').update(guidanceNorm(s)).digest('hex');
