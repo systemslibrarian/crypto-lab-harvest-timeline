@@ -63,9 +63,9 @@ The **New York Times** reported on 7 December that an unnamed source described a
 
 **Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement](https://www.anthropic.com/news/joint-statement-cryptography)
 
-The page presents this notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reload shows it again. Further reading retains the shared source link. The numerical model, historical survey assumptions, generated recommendations and cryptographic demonstration are unchanged. The earlier NIST/NSA guidance note remains separate.
+The page presents this notice with a keyboard-accessible dismiss button. Dismissal lasts for the current page view; reload shows it again. Curve status sources retains the shared source link. The numerical model, historical survey assumptions, generated recommendations and cryptographic demonstration are unchanged. The earlier NIST/NSA guidance note remains separate.
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared notice and source verification, using OFFICIAL ACTION / REPORTED / NOT NAMED.
 - [Chrome announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — current hybrid recommendation and CA-key policy.
@@ -216,3 +216,14 @@ Three pointed at **NIST SP 1800-38B**, which is *Quantum Readiness: Cryptographi
 The fourth said LMS or XMSS are "CNSA 2.0 required for firmware signing". In the NSA CNSA 2.0 FAQ (U/OO/6072712-26 | PP-26-3194, October 2026 Ver. 2.2) the LMS/XMSS row sits under "Algorithms Allowed in Specific Applications" and reads "All parameters approved for all classification levels. LMS SHA-256/192 is recommended." Asked "Can I use ML-DSA for firmware or software signing?" the FAQ answers "Yes, however, firmware roots of trust are a critical component to upgrade… Given validated LMS and XMSS have been commercially available longer, NSA wants to ensure this transition can begin now (using LMS and XMSS) whenever possible, rather than wait for ML-DSA", and "Validated ML-DSA is approved for all signing use cases". The bullet now says recommended-and-available-now rather than required, and notes ML-DSA is approved for firmware too.
 
 `tests/ui.test.ts` gates all four statements against the mounted DOM.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Official transition guidance.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions.
+- **Standardized key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard used in the transition discussion.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Official transition guidance",
+    "citation": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026.",
+    "doi": "10.6028/NIST.IR.8547",
+    "catalogId": "CL13074",
+    "checkedUtc": "2026-12-21",
+    "note": "The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions."
+  },
+  {
+    "label": "Standardized key establishment",
+    "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining ML-KEM standard used in the transition discussion."
+  }
+]

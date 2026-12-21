@@ -2177,8 +2177,8 @@ function buildApp(): void {
   ${renderExhibit4()}
   ${renderExhibit5()}
   ${renderExhibit6()}
-  <section id="further-reading" class="further-reading" aria-labelledby="further-reading-title">
-    <h2 id="further-reading-title">Further reading</h2>
+  <section id="curve-status-sources" class="further-reading" aria-labelledby="curve-status-sources-title">
+    <h2 id="curve-status-sources-title">Curve status sources</h2>
     <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
   </section>
 </main>
