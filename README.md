@@ -16,7 +16,7 @@ The preset portfolios are illustrative confidentiality configurations: `ECDH + A
 **AES is a different quantum question.** Grover's square-root query bound gives an idealized `2^64` search for AES-128 and `2^128` for AES-256, but says little about the resources and sequential depth of an actual attack. [NIST's PQC FAQ, “should we double the key length for AES?” (question added 18 November 2018)](https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs) says current AES-128/192/256 may continue and AES-128 is likely secure for decades under its stated assumptions. The calculator therefore does not classify AES-128 as a harvest-now-decrypt-later break or prescribe an AES-only migration. Its chart retains a clearly labeled *hypothetical* 0.5 probability scaling as a visual teaching exercise; that factor is not derived from Grover or NIST and is not a forecast of AES ciphertext recovery.
 
 ```
-X + Y > Z  →  YOUR DATA IS ALREADY AT RISK
+X + Y > Z  →  MIGRATION SCHEDULE SHORTFALL IN THIS SCENARIO
 
   X = data shelf life (years data must stay secret)
   Y = migration time (years to deploy PQC protection)
@@ -119,10 +119,10 @@ npm run dev
 
 ## Six Exhibits
 
-Above the exhibits, a **"How the harvest works" mini-timeline** grounds *why* X + Y > Z means exposure — three color-coded steps (harvest → store → decrypt) using the same X/Y/Z palette as the inequality, before any algebra appears.
+Above the exhibits, a **"How the harvest works" mini-timeline** shows how a migration schedule shortfall can create a period of potential exposure — three color-coded steps (harvest → store → decrypt) using the same X/Y/Z palette as the inequality, before any algebra appears.
 
 ### Exhibit 1 — Personal Risk Calculator
-Interactive single-asset Mosca Inequality calculator. Choose a data type, algorithm, data lifetime (X), migration time (Y), and CRQC scenario (Z). Results update live. A **live plain-English sentence** re-narrates the cause-and-effect on every slider move ("Your medical records must stay secret for 30 yrs; you need 5 yrs to migrate; a CRQC likely arrives in 12 yrs — so 35 > 12, exposed for 23 years"), above the visual X+Y vs Z bar and a specific recommendation. The algorithm status badge glosses the **Shor/Grover** mechanism inline.
+Interactive single-asset Mosca Inequality calculator. Choose a data type, algorithm, data lifetime (X), migration time (Y), and CRQC scenario (Z). Results update live. A **live plain-English sentence** re-narrates the cause-and-effect on every slider move ("Your medical records must stay secret for 30 yrs; you need 5 yrs to migrate; a CRQC is assumed to arrive in 12 yrs, so the migration schedule is 23 years short. A record encrypted today would still need confidentiality for 18 years after that arrival"), above the visual X+Y vs Z bar and a specific recommendation. The algorithm status badge glosses the **Shor/Grover** mechanism inline.
 
 The planning margin is Z − (X + Y). A record encrypted today needs secrecy for X years from today, so its remaining sensitive lifetime at the assumed arrival is max(0, X − Z). For a susceptible key exchange with X = 11, Y = 2 and Z = 12, migration has a one-year shortfall even though today’s record expires before arrival. [Mosca’s planning model](https://docbox.etsi.org/Workshop/2017/201709_ETSI_IQC_QUANTUMSAFE/EXECUTIVE_TRACK/UNIofWATERLOO_MOSCA.pdf).
 

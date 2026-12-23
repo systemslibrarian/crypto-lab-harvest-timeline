@@ -302,3 +302,15 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     expect(section).not.toMatch(/advises an immediate|immediate (CNSA 2\.0 )?transition|National Security Systems only/i);
   });
 });
+
+test.describe('the calculator fallback', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('describes a schedule shortfall and its exposure conditions', async ({ page }) => {
+    await page.goto('.');
+    const fallback = page.locator('noscript');
+    await expect(fallback).toContainText('migration schedule shortfall in this scenario');
+    await expect(fallback).toContainText('retain the ciphertext');
+    await expect(fallback).not.toContainText('your data is already at risk');
+  });
+});

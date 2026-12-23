@@ -210,12 +210,8 @@ function gloss(key: keyof typeof GLOSSES, display?: string): string {
 
 // ─── HIGH: "How the harvest works" mini-timeline ─────────────────────────────
 //
-// The single biggest newcomer gap the review named: the *harvest* half of
-// Harvest-Now-Decrypt-Later is never shown. "Your data is already at risk" reads
-// as hyperbole until you SEE ciphertext being copied today and sitting in a vault
-// until a CRQC arrives. This three-step animated strip grounds WHY X+Y>Z means
-// exposure — before any algebra. Colors reuse the X/Y/Z palette so the mechanism
-// and the inequality visibly share a vocabulary.
+// The timeline illustrates the conditions for retrospective exposure and
+// shows how X, Y and Z affect migration planning.
 
 function renderHarvestTimeline(): string {
   return `
