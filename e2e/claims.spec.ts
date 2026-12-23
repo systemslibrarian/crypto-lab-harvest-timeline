@@ -282,7 +282,13 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const priorCopy = (text: string) => text
       .split("Quantum computers already exist. Fault tolerance controls errors during a calculation. A CRQC also has the capacity and speed to break a deployed public-key system in practice. No one has publicly demonstrated that capability. Z is the assumed time to Q-Day, when that becomes possible. A hardware release date alone cannot tell us Z.").join("A quantum computer large and error-corrected enough to actually break real-world cryptography (e.g. factor an RSA-2048 key). None exists yet; Z is the estimated years until one does.");
     expect(sha(priorCopy(visible))).toBe(baseline.sha256);
-    expect(sha(priorCopy(all))).toBe(baseline.textContentSha256);
+    // The static fallback has its own check below. Keep the pre-fallback
+    // snapshot comparison for the rest of the document, including hidden text.
+    const textWithPriorFallback = all
+      .replace('→ migration schedule shortfall in this scenario', '→ your data is already at risk')
+      .replace('Z = assumed years until a cryptographically relevant quantum computer.<br>', 'Z = years until a cryptographically-relevant quantum computer.<br>')
+      .replace(/\n +Exposure would require an adversary to retain the ciphertext, recover its session keys and recover the data while it still needs confidentiality\.<br>/, '');
+    expect(sha(priorCopy(textWithPriorFallback))).toBe(baseline.textContentSha256);
   });
 
   test('(f) README carries the same citations, label and caveats', () => {
@@ -303,14 +309,13 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
   });
 });
 
-test.describe('the calculator fallback', () => {
-  test.use({ javaScriptEnabled: false });
-
-  test('describes a schedule shortfall and its exposure conditions', async ({ page }) => {
-    await page.goto('.');
-    const fallback = page.locator('noscript');
-    await expect(fallback).toContainText('migration schedule shortfall in this scenario');
-    await expect(fallback).toContainText('retain the ciphertext');
-    await expect(fallback).not.toContainText('your data is already at risk');
-  });
+test('the served calculator fallback describes a schedule shortfall and its exposure conditions', async ({ request }) => {
+  const response = await request.get('./');
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+  expect(fallback).toBeDefined();
+  expect(fallback).toContain('migration schedule shortfall in this scenario');
+  expect(fallback).toContain('retain the ciphertext');
+  expect(fallback).not.toContain('your data is already at risk');
 });
