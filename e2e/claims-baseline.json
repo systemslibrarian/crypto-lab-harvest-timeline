@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged.",
-  "capturedAt": "2026-12-12",
-  "sha256": "7d6fd56f040fe76c6257519f875235b870869084f801485c33a23c73c0271c3f",
-  "length": 20730,
-  "textContentSha256": "f2f397065fd2b6f5e1001fae1c2249f668af440dbb6285dff8b48df5ad0b5f70",
-  "textContentLength": 30512
+  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged. The textContent hash also includes the no-JavaScript fallback wording of 26fe524 ('migration schedule shortfall in this scenario', the assumed-Z wording and the exposure-conditions sentence); the visible-text hash is unchanged by it.",
+  "capturedAt": "2026-12-23",
+  "sha256": "b627b3fb5904ea690c6bd36a1bfeeec94bb2c928e6b212704f81344194b1273d",
+  "length": 20591,
+  "textContentSha256": "94621094ef0b0b5988c03337b5b08868abbeaec65cfa7d8013333b357326378f",
+  "textContentLength": 30548
 }

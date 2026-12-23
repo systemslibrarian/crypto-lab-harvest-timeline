@@ -106,7 +106,7 @@ function actionLabel(action: string): string {
   return labels[action] ?? action;
 }
 
-// ─── exhibit nav (sticky TOC) ─────────────────────────────────────────────────
+// ─── exhibit strip (jump menu) ────────────────────────────────────────────────
 
 function initExhibitNav(): void {
   const nav = document.getElementById('exhibit-nav');
@@ -120,7 +120,8 @@ function initExhibitNav(): void {
 
   function setActive(id: string): void {
     for (const l of links) {
-      l.classList.toggle('active', l.dataset.target === id);
+      if (l.dataset.target === id) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
     }
   }
 
@@ -2064,33 +2065,32 @@ function buildApp(): void {
   if (!app) return;
 
   app.innerHTML = `
-<div class="app-header">
-  <div class="header-actions">
-    <button class="print-btn" id="print-btn" type="button" aria-label="Print this report">🖶 Print</button>
-  </div>
-</div>
-
-<nav class="exhibit-nav" aria-label="Exhibits" id="exhibit-nav">
-  <a href="#exhibit-1" data-target="exhibit-1"><span class="nav-num">1</span> Calculator</a>
-  <a href="#exhibit-2" data-target="exhibit-2"><span class="nav-num">2</span> Org Profile</a>
-  <a href="#exhibit-3" data-target="exhibit-3"><span class="nav-num">3</span> Exposure Curve</a>
-  <a href="#exhibit-4" data-target="exhibit-4"><span class="nav-num">4</span> Cost of Delay</a>
-  <a href="#exhibit-5" data-target="exhibit-5"><span class="nav-num">5</span> Personal</a>
-  <a href="#exhibit-6" data-target="exhibit-6"><span class="nav-num">6</span> Migration Executed</a>
-</nav>
-
 <main class="app-main" id="main-content" role="main">
   <header class="cl-hero">
     <div class="cl-hero-main">
       <h1 class="cl-hero-title">HNDL Timeline</h1>
       <p class="cl-hero-sub">Mosca Inequality · X + Y &gt; Z · Harvest-Now-Decrypt-Later</p>
       <p class="cl-hero-desc">Explore a data asset's shelf life, PQC migration time and an assumed CRQC arrival. The Mosca Inequality produces a timing-model result for the selected scenario, not an assessment of current algorithm security.</p>
+      <div class="hero-actions">
+        <button class="print-btn" id="print-btn" type="button" aria-label="Print this report">🖶 Print</button>
+      </div>
     </div>
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
       <p class="cl-hero-why-text">An adversary can record encrypted traffic now for a possible future quantum attack. Governments and browsers are also accelerating migration today. Use the timing model alongside current policy and advisories; its assumed dates do not set an official deadline.</p>
     </aside>
   </header>
+
+  <nav class="exhibit-strip exhibit-nav" aria-label="Exhibits" id="exhibit-nav">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#exhibit-1" data-target="exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Calculator</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-2" data-target="exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Org Profile</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-3" data-target="exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Exposure Curve</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-4" data-target="exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Cost of Delay</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-5" data-target="exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Personal</a></li>
+      <li><a class="exhibit-strip-item" href="#exhibit-6" data-target="exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Migration Executed</a></li>
+    </ol>
+  </nav>
 
   ${curveStatusMarkup}
 
@@ -2177,30 +2177,7 @@ function buildApp(): void {
     <h2 id="curve-status-sources-title">Curve status sources</h2>
     <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
   </section>
-</main>
-
-<footer class="app-footer">
-  <p>
-    Mosca Inequality: Michele Mosca, IEEE Security &amp; Privacy 2018 ·
-    CRQC Estimates: GRI/evolutionQ Quantum Threat Timeline Report 2024 (Mosca &amp; Piani) ·
-    NIST PQC Standards: FIPS 203/204/205 (2024) ·
-    CNSA 2.0: NSA CNSS Advisory 2022 ·
-    No Math.random() — every projection is deterministic · Exhibit 6 draws real key material from
-    crypto.getRandomValues, so its keys and ciphertexts differ every run, by design ·
-    No backends · No tracking
-  </p>
-  <p style="margin-top:0.5rem;">
-    Related demos:
-    <a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/" target="_blank" rel="noopener">crypto-lab-harvest-vault</a> ·
-    <a href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/" target="_blank" rel="noopener">crypto-lab-pq-rotation</a> ·
-    <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" target="_blank" rel="noopener">crypto-lab-pq-tls-handshake</a> ·
-    <a href="https://systemslibrarian.github.io/crypto-lab-shor/" target="_blank" rel="noopener">crypto-lab-shor</a> ·
-    <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener">crypto-lab-kyber-vault</a>
-  </p>
-  <p style="margin-top:0.5rem;font-style:italic;color:var(--color-text-dim)">
-    "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God." — 1 Corinthians 10:31
-  </p>
-</footer>`;
+</main>`;
 
   initCurveStatus();
   initGlosses();

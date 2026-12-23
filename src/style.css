@@ -81,18 +81,6 @@ html {
 
 body { min-height: 100dvh; line-height: 1.6; }
 
-.app-header {
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  padding: 0.6rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
 .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--color-text);}
@@ -139,12 +127,18 @@ body { min-height: 100dvh; line-height: 1.6; }
 .theme-toggle:hover,
 .print-btn:hover { color: var(--color-text); border-color: var(--color-today); }
 
-.header-actions { display: flex; gap: 0.5rem; align-items: center; }
+.hero-actions { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.9rem; }
 
-.app-main {
+/* One content column for <main> and the end of the page (Further reading,
+   Related demos, the footer), so all of them share the same left and right edges. */
+.page-column {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 0 2rem;
+}
+
+.app-main {
+  padding: 2rem 0;
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
@@ -524,8 +518,6 @@ input[type='range'] { flex: 1; accent-color: var(--color-today); cursor: pointer
 .related-link { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.3rem 0.7rem; border: 1px solid var(--color-control-border); border-radius: var(--radius-sm); color: var(--color-text-muted); text-decoration: none; transition: var(--transition); }
 .related-link:hover { color: var(--color-today); border-color: var(--color-today); }
 
-.app-footer { border-top: 1px solid var(--color-border); padding: 1.5rem 2rem; font-size: 0.75rem; color: var(--color-text-dim); font-family: var(--font-mono); line-height: 1.7; text-align: center; }
-.app-footer a { color: var(--color-text-muted); text-decoration: underline; }
 
 /* ── Exhibit 6 — Migration, Executed ───────────────────────────────────────── */
 .e6-intro { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1rem; max-width: 88ch; }
@@ -607,64 +599,65 @@ input[type='checkbox'] {
   margin-bottom: 1.5rem;
 }
 
-/* ── Sticky exhibit nav (TOC under the header) ─────────────────────────────── */
-.exhibit-nav {
-  position: sticky;
-  top: 56px; /* below .app-header */
-  z-index: 90;
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  padding: 0.5rem 1rem;
+/* ── Exhibit strip (jump menu to the six exhibits) ─────────────────────────
+   The strip. --strip-line is the cell boundary: the lab's control-border colour,
+   which reaches 3:1 against the page background and against a cell, hovered or
+   not. Each cell draws its own top and left line; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--color-control-border); margin: 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  gap: 0.4rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
-.exhibit-nav a {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
   text-decoration: none;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px; /* WCAG 2.5.5 touch target */
-  transition: var(--transition);
-  flex-shrink: 0;
+  cursor: pointer;
 }
-.exhibit-nav a:hover { color: var(--color-text); border-color: var(--color-border); }
-/* The active-exhibit indicator. Both values used to be a literal
-   `rgba(0, 212, 255, …)` — the DARK theme's `--color-today`, hardcoded, so the
-   light theme never got its own. On near-white that bright cyan border measured
-   1.27:1; even in the theme it was written for it was only 2.60:1, under the
-   3:1 WCAG 1.4.11 floor for a state indicator. Mixing the themed token instead
-   gives 7.20:1 dark and 3.66:1 light. */
-.exhibit-nav a.active {
-  color: var(--color-today);
-  background-color: color-mix(in srgb, var(--color-today) 10%, transparent);
-  border-color: color-mix(in srgb, var(--color-today) 80%, transparent);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--color-text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--color-today) 8%, var(--color-surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--color-today); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--color-today); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--color-today); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.exhibit-nav .nav-num {
-  font-size: 0.65rem;
-  color: var(--color-text-dim);
-  border: 1px solid currentColor;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-}
-.exhibit-nav a.active .nav-num { color: var(--color-today); }
 
-/* Account for sticky header+nav so anchor jumps don't bury the heading */
-.exhibit { scroll-margin-top: 7rem; }
+/* Clear the sticky top bar so a jump from the strip does not bury the heading */
+.exhibit { scroll-margin-top: 5rem; }
 
 /* ── Quick-scenario chips on Exhibit 1 ──────────────────────────────────────── */
 .quick-scenarios {
@@ -703,8 +696,8 @@ input[type='checkbox'] {
   color: var(--color-text);
   border-color: var(--color-today);
 }
-/* Same hardcoded-dark-cyan problem as `.exhibit-nav a.active` above; the
-   border and ink were already themed, only the tint was not. */
+/* The tint used to be a hardcoded dark-theme cyan; it now mixes the themed
+   token, like the border and ink already did. */
 .chip.active {
   background-color: color-mix(in srgb, var(--color-today) 12%, transparent);
   border-color: var(--color-today);
@@ -713,8 +706,8 @@ input[type='checkbox'] {
 
 /* ── Mobile breakpoints ─────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
-  .app-header       { padding: 0.5rem 1rem; gap: 0.5rem; }
-  .app-main         { padding: 0.875rem; gap: 1.5rem; }
+  .page-column      { padding: 0 0.875rem; }
+  .app-main         { padding: 0.875rem 0; gap: 1.5rem; }
   .mosca-banner     { padding: 1rem; }
   .exhibit-header   { padding: 0.875rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
   .exhibit-header h3 { font-size: 0.9rem; }
@@ -728,11 +721,8 @@ input[type='checkbox'] {
   .aggregate-panel  { grid-template-columns: repeat(2, 1fr); }
   .agg-stat .stat-value { font-size: 1.2rem; }
   .two-col-grid     { grid-template-columns: 1fr; }
-  .app-footer       { padding: 1rem; }
   .asset-table, .delay-table, .personal-table { font-size: 0.78rem; }
   .asset-table th, .delay-table th, .personal-table th { font-size: 0.65rem; }
-  .exhibit-nav     { top: 48px; padding: 0.35rem 0.5rem; }
-  .exhibit-nav a   { font-size: 0.7rem; padding: 0.35rem 0.55rem; }
   .quick-scenarios { gap: 0.3rem; }
   .chip            { font-size: 0.68rem; padding: 0.4rem 0.6rem; }
 }
@@ -1035,13 +1025,15 @@ input[type='checkbox'] {
   .theme-toggle,
   .print-btn,
   .exhibit-toolbar,
-  .exhibit-nav,
-  .quick-scenarios,
-  .app-header {
+  .exhibit-strip,
+  .quick-scenarios {
     display: none !important;
   }
-  .app-main {
+  .page-column {
     max-width: 100%;
+    padding: 0;
+  }
+  .app-main {
     padding: 0;
     gap: 1rem;
   }
@@ -1059,7 +1051,7 @@ input[type='checkbox'] {
   .exhibit { margin-bottom: 1rem; }
   .verdict-level { animation: none !important; }
   a { color: inherit !important; text-decoration: underline; }
-  .app-footer { border-top: 2px solid #000; margin-top: 1rem; padding-top: 0.5rem; }
+  .scripture-footer { border-top: 2px solid #000; margin-top: 1rem; padding-top: 0.5rem; }
   /* Restore solid risk colors in print so the verdict reads on paper */
   .result-verdict.critical,
   .result-verdict.high { background-color: #ffe0e0 !important; }
@@ -1088,19 +1080,39 @@ input[type='checkbox'] {
 #model-scope-title { scroll-margin-top: 8rem; }
 .model-guidance { margin-top: .75rem; font-size: .875rem; color: var(--color-text); }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the scripture footer ── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--color-surface);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--color-text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--color-today); text-decoration: underline; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* Component boundary, not a surface divider — see the 1.4.11 note above. */
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  color: var(--color-today);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--color-today); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--color-border); color: var(--color-text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+.scripture-footer .footer-links { font-family: var(--font-mono); font-size: 0.75rem; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
