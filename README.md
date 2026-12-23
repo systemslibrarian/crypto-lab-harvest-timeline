@@ -109,14 +109,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) — the HNDL concept demonstration this calculator quantifies. **The two labs share Mosca's inequality deliberately and split the work:** harvest-vault is the *threat* lab (why harvested traffic is already lost, proven by capturing a live handshake and breaking it after a PQC upgrade), and this one is the *planning* lab (which assets in a fleet cross a CRQC unprotected, what each year of delay adds, and — in Exhibit 6 — what a migration does and does not reach).
-- [crypto-lab-pq-rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) — hybrid key-rotation and migration planning under CNSA 2.0.
-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — hybrid PQ+classical TLS 1.3 handshake.
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — what a CRQC actually does to RSA (Shor's algorithm).
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM-768, a quantum-safe destination algorithm.
-
 ## Six Exhibits
 
 Above the exhibits, a **"How the harvest works" mini-timeline** shows how a migration schedule shortfall can create a period of potential exposure — three color-coded steps (harvest → store → decrypt) using the same X/Y/Z palette as the inequality, before any algebra appears.
@@ -221,9 +213,29 @@ The fourth said LMS or XMSS are "CNSA 2.0 required for firmware signing". In the
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Origin of the Mosca inequality.** Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. [doi:10.1109/msp.2018.3761723](https://doi.org/10.1109/msp.2018.3761723). Bases the quantum-risk assessment on three quantities: how long the data must stay secure, how long migration takes, and how long until quantum computers break the security. These are the X, Y and Z of the Mosca inequality this lab computes.
+- **Quantum factoring and discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on recorded RSA and Diffie-Hellman key establishment; Exhibit 6 stands in for it with Pollard's rho on a toy modulus.
+- **Cost of factoring RSA-2048 on a quantum computer.** Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. [doi:10.48550/arxiv.2505.15917](https://doi.org/10.48550/arxiv.2505.15917). Estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits, the sub-million-qubit estimate cited in the lab's Sources & Methodology panel; it is a resource estimate, not a date for Z.
+- **Quantum search behind the AES question.** Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), 1996, pp. 212-219. [doi:10.1145/237814.237866](https://doi.org/10.1145/237814.237866). Finds one marked record among N in about the square root of N steps, the bound behind the idealized 2^64 and 2^128 query counts the lab gives for AES-128 and AES-256 and then declines to treat as a practical break.
+- **Cost of a harvest-now, decrypt-later attack.** Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026. [doi:10.48550/arxiv.2603.01091](https://doi.org/10.48550/arxiv.2603.01091). Reproduces the full attack against TLS 1.2, TLS 1.3, QUIC and SSH and finds that archiving intercepted traffic costs the adversary little, while rekeying and larger key-exchange parameters multiply the quantum work: the harvest step this lab's timeline and Exhibit 6's captured sessions show.
 - **Official transition guidance.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions.
 - **Standardized key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard used in the transition discussion.
+- **Timing attack on ML-KEM implementations.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Recovers Kyber secret keys from secret-dependent division timings in several implementations, including the reference code; it is the example this lab's README gives of why a quantum-safe choice in the timing model does not rule out an implementation leak.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
+- [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

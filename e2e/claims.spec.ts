@@ -273,6 +273,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     await expect(policyHeading).toHaveText('Curve status sources');
     // Check the added copy and renamed heading, then compare the original copy.
     await reading.evaluate(el => el.remove());
+    await page.locator('.related-demos').evaluate(el => el.remove());
     await policyHeading.evaluate(el => { el.textContent = 'Further reading'; });
     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
