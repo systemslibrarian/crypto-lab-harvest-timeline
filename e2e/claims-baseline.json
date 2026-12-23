@@ -1,8 +1,8 @@
 {
-  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged. The textContent hash also includes the no-JavaScript fallback wording of 26fe524 ('migration schedule shortfall in this scenario', the assumed-Z wording and the exposure-conditions sentence); the visible-text hash is unchanged by it.",
+  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged.",
   "capturedAt": "2026-12-23",
   "sha256": "b627b3fb5904ea690c6bd36a1bfeeec94bb2c928e6b212704f81344194b1273d",
   "length": 20591,
-  "textContentSha256": "94621094ef0b0b5988c03337b5b08868abbeaec65cfa7d8013333b357326378f",
-  "textContentLength": 30548
+  "textContentSha256": "f08ac67110e3330e5ec0916f1c5d5a21292a7f902db82fa0a1d35032a3f8746c",
+  "textContentLength": 30373
 }
