@@ -81,7 +81,7 @@ html {
 
 body { min-height: 100dvh; line-height: 1.6; }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 -1rem;}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--color-text);}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;color:var(--color-text-muted);}
@@ -604,7 +604,7 @@ input[type='checkbox'] {
    which reaches 3:1 against the page background and against a cell, hovered or
    not. Each cell draws its own top and left line; the list draws the right and
    bottom edge, so every cell keeps a 3:1 edge. */
-.exhibit-strip { --strip-line: var(--color-control-border); margin: 0; }
+.exhibit-strip { --strip-line: var(--color-control-border); margin: 0 0 -.75rem; }
 .exhibit-strip > ol,
 .exhibit-strip[role="tablist"] {
   display: grid;
