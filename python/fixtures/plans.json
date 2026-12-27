@@ -1,0 +1,81 @@
+{
+ "about": "Plans with answers worked out by hand. The page and the kit both have to reproduce them. 'before' holds the answers without the change.",
+ "plans": [
+  {
+   "why": "The CRQC comes earlier, after 12 years and not after 25. X + Y = Z is just in time: 6 + 6 = 12.",
+   "plan": {
+    "crqc_years": 25,
+    "migration_years": 6,
+    "max_wait": 10,
+    "assets": [
+     {"name": "Contracts", "protection": "RSA-2048 + AES-256", "lifetime_years": 6},
+     {"name": "Payroll", "protection": "RSA-4096", "lifetime_years": 5},
+     {"name": "Emails", "protection": "X25519 ECDH", "lifetime_years": 1},
+     {"name": "Design files", "protection": "ECDH + AES-256", "lifetime_years": 7},
+     {"name": "Support chats", "protection": "AES-128", "lifetime_years": 40},
+     {"name": "Audit logs", "protection": "ML-KEM-768", "lifetime_years": 3}
+    ],
+    "change": {"assumption": "crqc_years", "value": 12}
+   },
+   "before": [10, 10, 10, 10, 10, 10],
+   "waits": [0, 1, 5, -1, 10, 10]
+  },
+  {
+   "why": "The migration takes 8 years and not 3. Every date moves by 5 years.",
+   "plan": {
+    "crqc_years": 17,
+    "migration_years": 3,
+    "max_wait": 10,
+    "assets": [
+     {"name": "Backups", "protection": "RSA-2048", "lifetime_years": 5},
+     {"name": "Research notes", "protection": "ECDH + AES-256", "lifetime_years": 9},
+     {"name": "Payroll", "protection": "RSA-4096 + AES-256", "lifetime_years": 10},
+     {"name": "Customer list", "protection": "AES-256", "lifetime_years": 30},
+     {"name": "Emails", "protection": "X25519 ECDH", "lifetime_years": 2},
+     {"name": "Contracts", "protection": "RSA-2048 + AES-256", "lifetime_years": 60}
+    ],
+    "change": {"assumption": "migration_years", "value": 8}
+   },
+   "before": [9, 5, 4, 10, 10, -1],
+   "waits": [4, 0, -1, 10, 7, -1]
+  },
+  {
+   "why": "Only Emails change: they must stay secret for 20 years and not for 2.",
+   "plan": {
+    "crqc_years": 25,
+    "migration_years": 4,
+    "max_wait": 10,
+    "assets": [
+     {"name": "Emails", "protection": "ECDH + AES-256", "lifetime_years": 2},
+     {"name": "Meeting minutes", "protection": "RSA-2048", "lifetime_years": 11},
+     {"name": "Audit logs", "protection": "RSA-4096", "lifetime_years": 12},
+     {"name": "Design files", "protection": "ML-KEM-1024", "lifetime_years": 50},
+     {"name": "Backups", "protection": "RSA-2048 + AES-256", "lifetime_years": 21},
+     {"name": "Payroll", "protection": "X25519 ECDH", "lifetime_years": 22}
+    ],
+    "change": {"assumption": "lifetime_years", "asset": "Emails", "value": 20}
+   },
+   "before": [10, 10, 9, 10, 0, -1],
+   "waits": [1, 10, 9, 10, 0, -1]
+  },
+  {
+   "why": "An inventory finds that the AES key of the backups travels under RSA. AES-256 does not help then.",
+   "plan": {
+    "crqc_years": 7,
+    "migration_years": 2,
+    "max_wait": 10,
+    "assets": [
+     {"name": "Backups", "protection": "AES-256", "lifetime_years": 15},
+     {"name": "Support chats", "protection": "RSA-2048", "lifetime_years": 1},
+     {"name": "Payroll", "protection": "ECDH + AES-256", "lifetime_years": 5},
+     {"name": "Contracts", "protection": "RSA-4096 + AES-256", "lifetime_years": 6},
+     {"name": "Customer list", "protection": "ML-KEM-768", "lifetime_years": 60},
+     {"name": "Emails", "protection": "AES-128", "lifetime_years": 4}
+    ],
+    "change": {"assumption": "protection", "asset": "Backups", "value": "RSA-2048 + AES-256"}
+   },
+   "before": [10, 4, 0, -1, 10, 10],
+   "waits": [-1, 4, 0, -1, 10, 10]
+  }
+ ]
+}

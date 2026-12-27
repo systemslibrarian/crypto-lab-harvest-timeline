@@ -274,6 +274,12 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     // Check the added copy and renamed heading, then compare the original copy.
     await reading.evaluate(el => el.remove());
     await page.locator('.related-demos').evaluate(el => el.remove());
+    // The Challenge has its own spec. Leave out its callout, its strip entry and its panel.
+    await expect(page.locator('#challenge h2').first()).toBeVisible();
+    await page.evaluate(() => {
+      document.querySelector('.exhibit-strip-item[href="#challenge"]')!.closest('li')!.remove();
+      for (const added of document.querySelectorAll('.challenge-callout, #challenge')) added.remove();
+    });
     await policyHeading.evaluate(el => { el.textContent = 'Further reading'; });
     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));

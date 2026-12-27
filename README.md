@@ -83,7 +83,30 @@ The page presents this notice with a keyboard-accessible dismiss button. Dismiss
 
 **[systemslibrarian.github.io/crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/)**
 
-Six interactive exhibits let you compute X+Y vs Z for a single asset, profile a whole organization's portfolio, watch year-by-year exposure curves from 2026 to 2076 across all four CRQC scenarios, run a cost-of-delay what-if table, and generate quantum-safe architecture recommendations for new systems. Results update live as you change data type, algorithm, lifetimes, and scenario. Exhibit 6 then leaves projection behind and runs the cryptography: protect the organization's records under a real (toy) RSA-KEM, re-key what you still hold to AES-256, and let a CRQC factor the modulus for real.
+Six interactive exhibits let you compute X+Y vs Z for a single asset, profile a whole organization's portfolio, watch year-by-year exposure curves from 2026 to 2076 across all four CRQC scenarios, run a cost-of-delay what-if table, and generate quantum-safe architecture recommendations for new systems. Results update live as you change data type, algorithm, lifetimes, and scenario. Exhibit 6 then leaves projection behind and runs the cryptography: protect the organization's records under a real (toy) RSA-KEM, re-key what you still hold to AES-256, and let a CRQC factor the modulus for real. The [Challenge](#challenge-how-long-can-it-wait) after the exhibits asks for a Python program that makes a migration plan and adapts it when one assumption changes.
+
+## Challenge: How Long Can It Wait?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+
+| The program receives | It must return |
+| --- | --- |
+| a migration plan for six assets, with every assumption stated, and one change of an assumption | a list of six whole numbers, in the order of the assets: the longest wait in years, from 0 to 10, or -1 if even a start today is too late |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then puts the change into the plan and tries every wait with the function behind Exhibit 4.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It counts back from the arrival of the quantum computer: minus the migration time, minus the time for which the data must stay secret. |
+| The starter, which answers 0 for every asset | none | In every game at least one asset can wait 10 years and at least one is too late. |
+| A program that forgets how long the data stays secret | none | Every plan has at least two assets for which this gives a wait that is too long. |
+| The best guess without the plan | less than 1 in 40,000 | The answers are drawn first, and the likeliest list has a chance of 1 in 40,500. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result shows that the student's rule agrees with this lab's model. It does not show when a quantum computer will arrive.
+
+The rules of the game are in `src/challenge/how-long-can-it-wait.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `harvest-timeline-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -176,7 +199,7 @@ Built to meet **WCAG 2.1 AA** and work on a phone:
 ```bash
 npm install        # install dependencies
 npm run dev        # start Vite dev server (http://localhost:5173)
-npm test           # run the Vitest suite once
+npm test           # run the Python kit's tests and the Vitest suite once
 npm run test:watch # run tests in watch mode
 npm run build      # type-check + build to dist/
 npm run preview    # preview the production build
@@ -184,6 +207,13 @@ npm run preview    # preview the production build
 
 CI runs `npm test` and `npm run build` on every push and PR to `main`. The
 `deploy.yml` workflow publishes `dist/` to GitHub Pages on push to `main`.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ---
 

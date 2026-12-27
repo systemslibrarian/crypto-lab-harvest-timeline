@@ -2089,6 +2089,7 @@ function buildApp(): void {
       <li><a class="exhibit-strip-item" href="#exhibit-4" data-target="exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Cost of Delay</a></li>
       <li><a class="exhibit-strip-item" href="#exhibit-5" data-target="exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Personal</a></li>
       <li><a class="exhibit-strip-item" href="#exhibit-6" data-target="exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Migration Executed</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge" data-target="challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
     </ol>
   </nav>
 
@@ -2192,3 +2193,7 @@ function buildApp(): void {
 }
 
 buildApp();
+
+// The unit tests mount the exhibits alone, without the Challenge's place in index.html.
+const challenge = document.getElementById('challenge');
+if (challenge) void import('./student-challenge.ts').then((panel) => panel.mountHarvestTimelineChallenge(challenge));
