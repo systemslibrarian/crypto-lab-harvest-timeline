@@ -6,7 +6,7 @@ import { createHowLongGame } from './challenge/how-long-can-it-wait';
 export function mountHarvestTimelineChallenge(panel: HTMLElement): void {
   mountScenarioPanel(panel, {
     lab: 'harvest-timeline',
-    level: 'Beginner',
+    level: 'Intermediate',
     goal: 'Make a migration plan for six kinds of data, change one assumption, and say how long each migration can still wait.',
     intro:
       'An attacker can record encrypted data today and read it when a quantum computer can break the protection. So a migration must finish early enough for the last data under the old protection to become harmless in time. Here you get a plan with stated assumptions, and then one assumption changes. Your program says for each kind of data how long the migration can wait, and the lab checks every answer with the model of Exhibit 4.',

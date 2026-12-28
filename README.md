@@ -86,7 +86,7 @@ Six interactive exhibits let you compute X+Y vs Z for a single asset, profile a 
 
 ## Challenge: How Long Can It Wait?
 
-The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
 
 | The program receives | It must return |
 | --- | --- |
