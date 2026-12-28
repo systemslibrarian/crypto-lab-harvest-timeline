@@ -45,9 +45,9 @@
           font-size="110" font-weight="700" fill="#9d4edd">Z</text>
 
     <text x="520" y="-20" font-family="JetBrains Mono, Fira Code, Cascadia Code, monospace"
-          font-size="22" fill="#ff3366">YOUR DATA IS</text>
+          font-size="22" fill="#ff3366">MIGRATION PLAN</text>
     <text x="520" y="10" font-family="JetBrains Mono, Fira Code, Cascadia Code, monospace"
-          font-size="22" fill="#ff3366">ALREADY AT RISK</text>
+          font-size="22" fill="#ff3366">FALLS SHORT</text>
   </g>
 
   <!-- Footer line -->

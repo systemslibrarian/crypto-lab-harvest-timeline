@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-27T23:34:07.537Z",
+  "recordedAt": "2026-12-28T16:14:17.572Z",
   "testFile": "src/challenge",
   "sourceSha256": "5f5bc502a7343990df3e37e8dc108c8133c4169ff2fa1cb6adb920b25d283274",
-  "baselineArtifactSha256": "b2d1ea6bd206055325a0c84a5864c3a4b22a1bb265c1e98360ff6034df1726cd",
-  "restoredArtifactSha256": "b2d1ea6bd206055325a0c84a5864c3a4b22a1bb265c1e98360ff6034df1726cd",
+  "baselineArtifactSha256": "8a3116db67fcc19b8e8d6eb4c242fffa6bcc23a72c62f109fb5a3c117f895342",
+  "restoredArtifactSha256": "8a3116db67fcc19b8e8d6eb4c242fffa6bcc23a72c62f109fb5a3c117f895342",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "60d519993a5e309f28d93db350baa45b1fddff5dc7c6438bb5f336fcfd90db83",
+      "artifactSha256": "4845d018348df19ebf629a3ef847978646cf4c0ab0691525ed5ac606aa4cac48",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/how-long-can-it-wait.ts",
-      "artifactSha256": "801b7c01e6df12fb8bd9aaa2ada5d8ddde929f5d8d2d21df53724f7c5c90dbad",
+      "artifactSha256": "b102ce22060ffd41dd4fca6c572ef79abbe5b1253b37fc1c460ce13294972696",
       "failedTest": "is won in fresh games by counting back, and never by forgetting the lifetime"
     },
     {
       "name": "a wait that already fails is still counted",
       "file": "src/challenge/how-long-can-it-wait.ts",
-      "artifactSha256": "694d97464f243f7d08db8f99f4efe5bbe0c061f4044294b067f2023097fe6d16",
+      "artifactSha256": "dcdb218d5a0d51e591deb1fc2635f91bbe6a6f868b7b05634f9a74b7a9554c05",
       "failedTest": "reproduces every plan that was worked out by hand, with the function behind Exhibit 4"
     },
     {
       "name": "the lab checks the plan before the change",
       "file": "src/challenge/how-long-can-it-wait.ts",
-      "artifactSha256": "044adfbaba976dd00709eed1beaff4f9316177302a638cca3a4042a6c9e92ba2",
+      "artifactSha256": "8673ab70e33dad33b2a66422633e87d3b320ccacc6a427f5fea530ba786da1f5",
       "failedTest": "reproduces every plan that was worked out by hand, with the function behind Exhibit 4"
     },
     {
       "name": "the wait is not added to the migration",
       "file": "src/challenge/how-long-can-it-wait.ts",
-      "artifactSha256": "7138f360e47d97605a4247b829abb3acfbfeb62e9bb0c658b784c5c4c67e4e10",
+      "artifactSha256": "9130dca5c3e5e82bd71c1a438c0650f15f4d3be51bddb137e7c26149d35fbb1d",
       "failedTest": "reproduces every plan that was worked out by hand, with the function behind Exhibit 4"
     }
   ],

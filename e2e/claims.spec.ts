@@ -286,7 +286,13 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const sha = (s: string) => guidanceHash('sha256').update(guidanceNorm(s)).digest('hex');
     // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
     expect(all).toContain("Quantum computers already exist. Fault tolerance controls errors during a calculation. A CRQC also has the capacity and speed to break a deployed public-key system in practice. No one has publicly demonstrated that capability. Z is the assumed time to Q-Day, when that becomes possible. A hardware release date alone cannot tell us Z.");
+    // X + Y > Z is a shortfall of the plan. Data sent today can expire in time even then, for example with X = 11, Y = 2 and Z = 12.
+    expect(all).toContain('the last data you send under the old protection can be decrypted before it stops');
+    expect(all).toContain('→ MIGRATION SCHEDULE SHORTFALL IN THIS SCENARIO');
+    expect(all).not.toContain('YOUR DATA IS ALREADY AT RISK');
     const priorCopy = (text: string) => text
+      .split('the last data you send under the old protection can be decrypted before it stops').join('data you send today is decrypted before it stops')
+      .split('→ MIGRATION SCHEDULE SHORTFALL IN THIS SCENARIO').join('→ YOUR DATA IS ALREADY AT RISK')
       .split("Quantum computers already exist. Fault tolerance controls errors during a calculation. A CRQC also has the capacity and speed to break a deployed public-key system in practice. No one has publicly demonstrated that capability. Z is the assumed time to Q-Day, when that becomes possible. A hardware release date alone cannot tell us Z.").join("A quantum computer large and error-corrected enough to actually break real-world cryptography (e.g. factor an RSA-2048 key). None exists yet; Z is the estimated years until one does.");
     expect(sha(priorCopy(visible))).toBe(baseline.sha256);
     // The static fallback has its own check below. Keep the pre-fallback

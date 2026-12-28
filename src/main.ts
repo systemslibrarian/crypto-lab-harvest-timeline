@@ -257,7 +257,7 @@ function renderHarvestTimeline(): string {
   </ol>
   <p class="harvest-payoff">
     So if shelf-life <span class="hl-x">X</span> + migration <span class="hl-y">Y</span> outruns the
-    CRQC clock <span class="hl-z">Z</span>, data you send <em>today</em> is decrypted before it stops
+    CRQC clock <span class="hl-z">Z</span>, the last data you send under the old protection can be decrypted before it stops
     being sensitive. That inequality — <strong>X + Y &gt; Z</strong> — is what the calculator below resolves.
   </p>
 </section>`;
@@ -2108,7 +2108,7 @@ function buildApp(): void {
       <span class="var-y">Y</span>
       <span class="op">&gt;</span>
       <span class="var-z">Z</span>
-      <span class="op" style="margin-left:2rem;font-size:0.9rem;color:var(--color-text-muted)">→ YOUR DATA IS ALREADY AT RISK</span>
+      <span class="op" style="margin-left:2rem;font-size:0.9rem;color:var(--color-text-muted)">→ MIGRATION SCHEDULE SHORTFALL IN THIS SCENARIO</span>
     </div>
     <dl class="mosca-legend">
       <div><dt class="term-x">X</dt> <dd>= years data must stay secret (shelf life)</dd></div>
