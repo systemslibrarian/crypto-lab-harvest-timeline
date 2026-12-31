@@ -1,8 +1,15 @@
 {
-  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged.",
-  "capturedAt": "2026-12-23",
-  "sha256": "b627b3fb5904ea690c6bd36a1bfeeec94bb2c928e6b212704f81344194b1273d",
-  "length": 20591,
-  "textContentSha256": "f08ac67110e3330e5ec0916f1c5d5a21292a7f902db82fa0a1d35032a3f8746c",
-  "textContentLength": 30373
+  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged. Re-recorded 31 December 2026 for the updated curve status notice (two 30 December entries, the review date and one sentence under NOT NAMED) and the sentence saying that NIST replaced the IR 8547 dates. Undoing only those edits in the rendered page reproduced both previous hashes, kept under \"previous\". Re-recorded 31 December 2026 for the updated curve status notice (two 30 December entries, the review date and one sentence under NOT NAMED) and the sentence saying that NIST replaced the IR 8547 dates. Undoing only those edits in the rendered page reproduced both previous hashes, kept under \"previous\".",
+  "capturedAt": "2026-12-31",
+  "sha256": "a6770b4a55c484b8a29dee46f5c5285789e104bd2334b86a5199f3051c6ba044",
+  "length": 21797,
+  "textContentSha256": "135be4e8a19be52df1d83e9e6551afd0d2d6e8955b41e7134c82b8d1e0eab64d",
+  "textContentLength": 31579,
+  "previous": {
+    "capturedAt": "2026-12-31",
+    "sha256": "a6770b4a55c484b8a29dee46f5c5285789e104bd2334b86a5199f3051c6ba044",
+    "length": 21797,
+    "textContentSha256": "135be4e8a19be52df1d83e9e6551afd0d2d6e8955b41e7134c82b8d1e0eab64d",
+    "textContentLength": 31579
+  }
 }

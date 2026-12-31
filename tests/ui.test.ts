@@ -214,7 +214,9 @@ describe('standards citations', () => {
     const note = document.getElementById('e4-content')?.textContent?.replace(/\s+/g, ' ') ?? '';
     expect(note).toContain('illustrative planning estimates, not NIST figures');
     expect(note).toContain('NIST IR 8547, final report (27 October 2026), §4');
-    expect(note).toContain('deprecated after 2030 and disallowed after 2035');
+    expect(note).toContain('NIST replaced those dates on 30 December 2026');
+    expect(note).toContain('deprecated now and disallowed after 2027');
+    expect(note).toContain('RSA, P-384 and P-521 are deprecated after 2028');
     expect(note).not.toContain('1800-38B');
   });
 

@@ -222,12 +222,12 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
   });
 
   test('(b) carries the classification', async ({ page }) => {
-    expect(await noteText(page)).toContain('official guidance · announced revision, not yet published');
+    expect(await noteText(page)).toContain('official guidance · revision published later in December');
   });
 
   test('(c) scope caveats: no IR 8547 amendment, no new deadline, NSS kept separate', async ({ page }) => {
     const t = await noteText(page);
-    for (const s of ['aggressively accelerate', 'prioritizing high-risk and critical applications and systems', 'revised, more aggressive deprecation timeline', 'sets no dates', 'does not mention IR 8547', 'unchanged', 'no new deadline', 'National Security Systems', 'CNSA 2.0']) {
+    for (const s of ['aggressively accelerate', 'prioritizing high-risk and critical applications and systems', 'revised, more aggressive deprecation timeline', 'sets no dates', 'does not mention IR 8547', 'gives the dates that followed', 'no new deadline', 'National Security Systems', 'CNSA 2.0']) {
       expect(t).toContain(s);
     }
     expect(t).not.toMatch(/amend(s|ed|ing)? IR 8547/i);
@@ -281,7 +281,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
       for (const added of document.querySelectorAll('.challenge-callout, #challenge')) added.remove();
     });
     await policyHeading.evaluate(el => { el.textContent = 'Further reading'; });
-    const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
+    const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.getElementById('guidance-dec-30-2026')?.remove(), document.body.innerText`));
     const all = String(await page.evaluate(`document.body.textContent`));
     const sha = (s: string) => guidanceHash('sha256').update(guidanceNorm(s)).digest('hex');
     // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
@@ -304,6 +304,21 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     expect(sha(priorCopy(textWithPriorFallback))).toBe(baseline.textContentSha256);
   });
 
+  test('(g) the 30 December note gives the published dates and cites both sources', async ({ page }) => {
+    await page.goto('.');
+    const added = page.locator('#guidance-dec-30-2026');
+    await expect(added).toHaveCount(1);
+    const t = (await added.evaluate((el) => el.textContent ?? '')).replace(/\s+/g, ' ');
+    // Expected facts written out from csrc.nist.gov/projects/crypto-transitions (updated 30 December 2026)
+    // and the joint statement at nist.gov/news-events/news/2026/12 of the same date.
+    for (const s of ['supersede the transition guidelines in SP 800-131A and IR 8547', 'smaller than 384 bits, including P-256 and Ed25519, are deprecated now and disallowed after 2027', 'RSA, P-384 and P-521 are deprecated after 2028', 'generally after 2032', 'DSA, deprecated Diffie–Hellman groups and pairing-based cryptography', 'mitigated immediately']) {
+      expect(t).toContain(s);
+    }
+    expect(t).not.toMatch(/\b2030\b|\b2035\b/);
+    const hrefs = await added.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(hrefs).toEqual(['https://csrc.nist.gov/projects/crypto-transitions', 'https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography']);
+  });
+
   test('(f) README carries the same citations, label and caveats', () => {
     const readme = readGuidanceFile(guidanceJoin(GUIDANCE_DIR, '..', 'README.md'), 'utf8');
     const start = readme.indexOf('## Official guidance — 3 December 2026');
@@ -311,7 +326,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
     const section = readme.slice(start, readme.indexOf('\n## ', start + 5));
     expect(section).toContain(`(${NIST_URL})`);
     expect(section).toContain(`(${NSA_URL})`);
-    expect(section).toContain('Official guidance · announced revision, not yet published');
+    expect(section).toContain('Official guidance · revision published later in December');
     expect(section).toContain('does not mention IR 8547');
     expect(extraDates(section.replace('## Official guidance — 3 December 2026', ''))).toEqual([]);
     // NSA wording follows the advisory (CSA PP-26-4956), not the release headline.
